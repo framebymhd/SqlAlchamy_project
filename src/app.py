@@ -79,3 +79,45 @@ movie_obj = sessionLocal.query(movie_info).filter_by(title='inception').first()
 if movie_obj != None:
     sessionLocal.delete(movie_obj)
     sessionLocal.commit()
+
+#---------------------------------
+class Student(Base):
+    __tablename__ = 'Student'
+
+    id = Column(INTEGER, primary_key=True)
+    name = Column(String)
+    score = Column(Float)
+
+#---------------------------------------
+Base.metadata.create_all(engine)
+
+#----------------------------------------
+st = sessionmaker(bind=engine)
+sessionLocal = st()
+
+# obj1 = Student(name='Ali', score=18.5)
+# obj2 = Student(name='Reza', score=14.75)
+# obj3 = Student(name='Ava', score=17)
+# obj4 = Student(name='Ava', score=17)
+# obj5 = Student(name='Ava', score=17)
+# obj6 = Student(name='Ava', score=17)
+# sessionLocal.add_all([obj1, obj2, obj3, obj4, obj5, obj6])
+# sessionLocal.commit()
+
+# student_obj = sessionLocal.query(Student).all()
+# for item in student_obj:
+#     print(item.id)
+#     print(item.name)
+#     print(item.score)
+#     print('-' * 30)
+
+# student_obj = sessionLocal.query(Student).filter_by(id=5).first()
+# if student_obj != None:
+#     student_obj.name = 'MohammadReza'
+#     student_obj.score = 7.5
+#     sessionLocal.commit()
+
+# student_obj = sessionLocal.query(Student).filter_by(id=4).first()
+# if student_obj != None:
+#     sessionLocal.delete(student_obj)
+#     sessionLocal.commit()
